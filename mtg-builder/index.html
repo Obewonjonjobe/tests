@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorwyn Eclipsed | Prerelease Tactician</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <header id="main-header">
+            <div class="logo">
+                <h1>LORWYN <span class="accent">ECLIPSED</span></h1>
+                <p class="subtitle">Prerelease Architecture Engine · 17Lands Integrated</p>
+            </div>
+            <div class="header-actions">
+                <span id="db-status" class="db-status">Connecting...</span>
+                <input type="file" id="video-input" class="hidden" accept="video/*,image/*" multiple>
+                <div id="scan-progress" class="scan-progress hidden">
+                    <div class="bar"></div>
+                </div>
+                <button id="btn-toggle-wr" class="btn-secondary">Show/Hide %</button>
+                <button id="btn-scan" class="btn-tertiary">📷 Scan Stream</button>
+                <button id="btn-open-packs" class="btn-primary" disabled>Open 6 Packs</button>
+                <button id="btn-autobuild" class="btn-secondary">Auto-Build Winner</button>
+                <button id="btn-simulate" class="btn-secondary">Simulate Play</button>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <aside id="sidebar">
+                <section class="panel">
+                    <h3 class="panel-title">Engine Log</h3>
+                    <div id="sim-log" class="sim-log">
+                        <p class="log-info"><span class="log-time">[--:--:--]</span> Initializing...</p>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <h3 class="panel-title">Deck Stats <span id="deck-count" class="accent">0 / 40</span></h3>
+                    <div class="stats-body">
+                        <div class="win-meter">
+                            <label>Estimated Win Rate (17Lands-powered)</label>
+                            <div class="progress-track">
+                                <div id="win-prob-bar" class="progress-fill" style="width:0%"></div>
+                            </div>
+                            <span id="win-prob-text" class="win-val">0%</span>
+                        </div>
+                        <div class="stat-row">
+                            <div class="stat-chip"><span class="chip-label">Creatures</span><span id="count-creatures"
+                                    class="chip-val">0</span></div>
+                            <div class="stat-chip"><span class="chip-label">Non-Creatures</span><span
+                                    id="count-noncreatures" class="chip-val">0</span></div>
+                            <div class="stat-chip"><span class="chip-label">Rares/Mythics</span><span id="count-rares"
+                                    class="chip-val">0</span></div>
+                        </div>
+                        <div class="stat-row">
+                            <div class="stat-chip stat-chip-wide"><span class="chip-label">Avg GIH Win Rate</span><span
+                                    id="avg-wr" class="chip-val accent">—</span></div>
+                        </div>
+                        <div id="curve-chart" class="curve-chart"></div>
+                        <p class="curve-label">Mana Curve</p>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <h3 class="panel-title">17Lands Grade Legend</h3>
+                    <div class="grade-legend">
+                        <span class="grade-item"><span class="grade-dot" style="background:#10b981"></span> A+ / A / A-
+                            (61%+)</span>
+                        <span class="grade-item"><span class="grade-dot" style="background:#3b82f6"></span> B+ / B / B-
+                            (55–60%)</span>
+                        <span class="grade-item"><span class="grade-dot" style="background:#f59e0b"></span> C+ / C / C-
+                            (49–54%)</span>
+                        <span class="grade-item"><span class="grade-dot" style="background:#ef4444"></span> D
+                            (&lt;49%)</span>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <h3 class="panel-title">Tournament Intel</h3>
+                    <div class="tournament-info">
+                        <p class="t-meta">ECL Prerelease (Jan 16–22, 2026)</p>
+                        <div class="t-archetype"><span class="t-pair" style="border-color:#10b981">G/W</span> Kithkin
+                            Convoke — 62% avg WR</div>
+                        <div class="t-archetype"><span class="t-pair" style="border-color:#3b82f6">U/B</span> Merfolk
+                            Rogues — 60% avg WR</div>
+                        <div class="t-archetype"><span class="t-pair" style="border-color:#ef4444">R/B</span> Boggart
+                            Aggro — 59% avg WR</div>
+                        <div class="t-archetype"><span class="t-pair" style="border-color:#fde68a">W/B</span>
+                            Changelings — 58% avg WR</div>
+                        <div class="t-archetype"><span class="t-pair" style="border-color:#a855f7">U/R</span> Elementals
+                            — 57% avg WR</div>
+                        <p class="t-note">Top cards across all winning decks:</p>
+                        <ol class="t-toplist">
+                            <li>Gloom Ripper <span class="accent">66.2%</span></li>
+                            <li>Ashling's Command <span class="accent">66.2%</span></li>
+                            <li>Kinbinding <span class="accent">64.3%</span></li>
+                            <li>Sunderflock <span class="accent">64.0%</span></li>
+                            <li>Trystan's Command <span class="accent">63.8%</span></li>
+                        </ol>
+                    </div>
+                </section>
+            </aside>
+
+            <div id="main-right">
+                <section class="panel matrix-panel">
+                    <div class="matrix-header-bar">
+                        <h2 class="panel-title">Deck Architecture Matrix <small class="muted">(click card to
+                                remove)</small></h2>
+                        <div class="matrix-controls">
+                            <span class="axis-hint">Y = CMC ↕ | X = Type →</span>
+                            <button id="zoom-out" class="zoom-btn">−</button>
+                            <button id="zoom-in" class="zoom-btn">+</button>
+                        </div>
+                    </div>
+                    <div id="matrix-container" class="matrix-container custom-scrollbar">
+                        <div id="deck-matrix" class="matrix-grid"></div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="pool-header">
+                        <h2 class="panel-title">Sealed Pool <span id="pool-count" class="muted">(0 cards)</span> <small
+                                class="muted">sorted by GIH WR% · click to add</small></h2>
+                        <select id="filter-color" class="filter-select">
+                            <option value="all">All Colors</option>
+                            <option value="W">⬜ White</option>
+                            <option value="U">🔵 Blue</option>
+                            <option value="B">⬛ Black</option>
+                            <option value="R">🔴 Red</option>
+                            <option value="G">🟢 Green</option>
+                            <option value="M">🟡 Multi</option>
+                            <option value="A">⚙️ Artifact</option>
+                            <option value="L">🏔️ Land</option>
+                        </select>
+                    </div>
+                    <div id="card-pool" class="card-pool-grid"></div>
+                </section>
+            </div>
+        </main>
+
+        <div id="notification-toast" class="toast-hidden"></div>
+    </div>
+
+    <script src="data.js" type="module"></script>
+    <script src="winrates.js" type="module"></script>
+    <script src="app.js" type="module"></script>
+</body>
+
+</html>
